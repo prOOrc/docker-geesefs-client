@@ -13,7 +13,7 @@ if [ -z "${AWS_S3_BUCKET}" ]; then
     exit
 fi
 if [ -z "${AWS_S3_URL}" ]; then
-    AWS_S3_URL="https://storage.yandexcloud.net"
+    AWS_S3_URL="https://s3.amazonaws.com"
 fi
 
 if [ -n "${AWS_S3_SECRET_ACCESS_KEY_FILE}" ]; then
@@ -73,7 +73,7 @@ fi
 # sub-directory, so we can use the presence of some file/dir as a marker to
 # detect that mounting was a success. Execute the command on success.
 
-su - $RUN_AS -c "geesefs $DEBUG_OPTS ${GEESEFS_ARGS} \
+su - $RUN_AS -c "geesefs $DEBUG_OPTS $GEESEFS_OPTS ${GEESEFS_ARGS} \
     --log-file stderr \
     --shared-config=${AWS_S3_AUTHFILE} \
     --endpoint ${AWS_S3_URL} \
