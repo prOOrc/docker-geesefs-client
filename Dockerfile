@@ -1,6 +1,6 @@
-FROM golang:1.16-alpine as build
+FROM golang:1.24.6-alpine3.22 as build
 
-ARG GEESEFS_VERSION=v0.30.5
+ARG GEESEFS_VERSION=v0.43.1
 
 RUN apk --no-cache add \
     git && \
@@ -44,6 +44,9 @@ ENV AWS_S3_MOUNT=/opt/geesefs/bucket
 # geesefs tuning
 ENV GEESEFS_DEBUG=0
 ENV GEESEFS_ARGS=
+
+# allow to specify a custom options
+ENV GEESEFS_OPTS=
 
 RUN mkdir /opt/geesefs && \
     apk --no-cache add \
